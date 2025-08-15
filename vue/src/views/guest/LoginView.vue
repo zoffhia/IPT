@@ -1,24 +1,25 @@
 <script setup>
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 
-const router = useRouter();
-const email = ref('');
-const password = ref('');
-const isRememberMe = ref(false);
+const router = useRouter()
+
+const email = ref('')
+const password = ref('')
+const isRememberMe = ref(false)
 
 const handleLogin = () => {
-     if (email.value === 'ncst@gmail.com' && password.value === 'ncst123') {
-        console.log('Logging in with:', {
-            email: email.value,
-            password: password.value,
-            isRememberMe: isRememberMe.value
-        });
+  if (email.value === 'ncst@gmail.com' && password.value === 'ncst123') {
+    console.log('Logging in with:', {
+      email: email.value,
+      password: password.value,
+      isRememberMe: isRememberMe.value
+    })
 
-        router.push('/');
-    } else {
-        alert('Invalid credentials. Please try again.');
-    }
+    router.push('/') // redirect to home or dashboard
+  } else {
+    alert('Invalid credentials. Please try again.')
+  }
 }
 </script>
 
@@ -28,7 +29,7 @@ const handleLogin = () => {
         <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">Sign in to your account</h2>
         <p class="mt-2 text-center text-sm text-gray-600">
           Or
-          <router-link to="/guest/register" class="font-medium text-indigo-600 hover:text-indigo-500">create a new account</router-link>
+          <router-link to="/register" class="font-medium text-indigo-600 hover:text-indigo-500">create a new account</router-link>
         </p>
       </div>
       <form class="mt-8 space-y-6" action="#" method="POST" @submit.prevent="handleLogin">
@@ -78,9 +79,7 @@ const handleLogin = () => {
         </div>
         <div>
           <button
-            type="submit"
-            class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-          >
+            type="submit" class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
             Sign in
           </button>
         </div>

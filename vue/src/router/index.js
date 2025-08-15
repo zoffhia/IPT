@@ -5,64 +5,64 @@ const router = createRouter({
   routes: [
     {
       path: '/guest',
-      component: () => import('../layouts/GuestLayout.vue'),
+      component: () => import('@/layouts/GuestLayout.vue'),
       children: [
         {
           path: '',
           redirect: '/guest/login'
         },
         {
-          path: 'login',
+          path: '/login',
           name: 'Login',
-          component: () => import('../views/guest/LoginView.vue'),
+          component: () => import('@/views/guest/LoginView.vue'),
         },
         {
-          path: 'register',
+          path: '/register',
           name: 'Register',
-          component: () => import('../views/guest/RegistrationView.vue'),
+          component: () => import('@/views/guest/RegistrationView.vue'),
         },
       ]
     },
     {
       path: '/',
-      component: () => import('../layouts/AppLayout.vue'),
+      component: () => import('@/layouts/AppLayout.vue'),
       children: [
         {
           path: '',
           name: 'Feed',
-          component: () => import('../views/authenticated/FeedView.vue'),
+          component: () => import('@/views/authenticated/FeedView.vue'),
         },
         {
-          path: 'communities',
+          path: '/communities',
           name: 'Communities',
-          component: () => import('../views/authenticated/CommunitiesView.vue'),
+          component: () => import('@/views/authenticated/CommunitiesView.vue'),
         },
         {
-          path: 'assignments',
+          path: '/assignments',
           name: 'Assignments',
-          component: () => import('../views/authenticated/AssignmentsView.vue'),
+          component: () => import('@/views/authenticated/AssignmentsView.vue'),
         },
         {
-          path: 'chat',
+          path: '/chat',
           name: 'Chat',
-          component: () => import('../views/authenticated/ChatView.vue'),
+          component: () => import('@/views/authenticated/ChatView.vue'),
         },
         {
-          path: 'profile',
+          path: '/profile',
           name: 'Profile',
-          component: () => import('../views/authenticated/ProfileView.vue'),
+          component: () => import('@/views/authenticated/ProfileView.vue'),
         },
         {
-          path: 'logout',
+          path: '/logout',
           name: 'Logout',
-          component: () => import('../views/authenticated/LogoutView.vue'),
+          component: () => import('@/views/authenticated/LogoutView.vue'),
         }
       ]
     },
     {
       path: '/page-not-found',
       name: 'page.not.found',
-      component: () => import('../views/errors/NoPageFound.vue'),
+      component: () => import('@/views/errors/NoPageFound.vue'),
     },
   ],
 })

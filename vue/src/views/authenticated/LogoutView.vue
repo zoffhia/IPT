@@ -3,7 +3,7 @@ import { useRouter } from 'vue-router'
 const router = useRouter()
 
 function handleLogout() {
-  router.push('/guest')
+  router.push('/login')
 }
 
 function handleCancel() {

@@ -10,3 +10,21 @@ export const useCounterStore = defineStore('counter', () => {
 
   return { count, doubleCount, increment }
 })
+
+export const useUserStore = defineStore('user', {
+  state: () => ({
+    email: '',
+    password: '',
+    fullName: '',
+    isRememberMe: false
+  }),
+  actions: {
+    setUser({ email, password, fullName, isRememberMe }) {
+      this.email = email
+      this.password = password
+      this.fullName = fullName
+      this.isRememberMe = isRememberMe
+    }
+  }
+})
+
